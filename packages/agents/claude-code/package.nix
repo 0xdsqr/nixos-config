@@ -1,12 +1,12 @@
 { claude-code, lib }:
 let
-  version = "2.1.332";
+  version = "2.1.333";
 
   checksums = {
-    darwin-arm64 = "8a4cbdcb6279039c5584562a75154a818f622476c8e46de1f9ae1cbe40c12859";
-    darwin-x64 = "b3b85859ab1151dae1c0c2e17f7f4e958a3ad73e00224b8655c1cb71abcc192a";
-    linux-arm64 = "b76015ad1663566187a721e5641f6190722c0d2f95bfc35ff42ef4781fae0fa3";
-    linux-x64 = "e9f53728e093fb9bea7e9c75094b6cfd7e6a82ee3791efbbf22238d6695f6220";
+    darwin-arm64 = "193e8ec63a682b58e829a75a1db02d1df49ae80ec4cca684f8e1ad324d120dd4";
+    darwin-x64 = "1938247fbf7e01038189aecf6ccf049c5f810897fbe3a8b4e5ec95ea77d8910f";
+    linux-arm64 = "1034cd037c9f5450999888e09058e31418b9a4df141a937224b82b69d188f448";
+    linux-x64 = "016e97d633063573c7b8aea756769227eb4e08ec4c1da8bf77ddcd68f37d8c66";
   };
 
   manifest = {
