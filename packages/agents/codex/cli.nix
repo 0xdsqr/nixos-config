@@ -8,13 +8,13 @@
   bubblewrap,
 }:
 let
-  version = "0.173.0";
+  version = "0.174.0";
 
   # Upstream's prebuilt release binaries; building from source took ~2h on CI.
   hashes = {
-    aarch64-darwin = "sha256-uG9VWOoh+7u9F7q2FESE7yKYjMnO+z5Y4tQ4tGOtlJ4=";
-    x86_64-linux = "sha256-ny5uPMGXnXTCYqq3AtucEUDTx0gFlOe8ApVVRMzSRhk=";
-    aarch64-linux = "sha256-qFwsvBN4PRkeGCjCR06GCZptk1Dd3/Qqpf2IttB8Ocw=";
+    aarch64-darwin = "sha256-EprsIRovyv/HKS/KS32aQT2qh7HLViuDsx7TBYuyItA=";
+    x86_64-linux = "sha256-9yRAMgTpxCzk1PfUo94Vsdeq2yZ80N2G4fjW5tpUrKE=";
+    aarch64-linux = "sha256-Dp0Wctq6vn/wrNt4Em1E+u+rp0gYBefxra1vluNxJ18=";
   };
   targets = {
     aarch64-darwin = "aarch64-apple-darwin";
