@@ -46,7 +46,7 @@
   vim.api.nvim_create_autocmd("TextYankPost", {
     group = vim.api.nvim_create_augroup("UserYankHighlight", { clear = true }),
     callback = function()
-      vim.highlight.on_yank({ timeout = 200 })
+      vim.hl.on_yank({ timeout = 200 })
     end,
   })
 
@@ -136,7 +136,7 @@
   }
 
   vim.lsp.config.svelte = {
-    cmd = { "svelte-language-server", "--stdio" },
+    cmd = { "svelteserver", "--stdio" },
     filetypes = { "svelte" },
     root_dir = package_project_root({
       "svelte.config.js",
@@ -238,7 +238,7 @@
   }
 
   vim.lsp.config.jdtls = {
-    cmd = { "jdt-language-server" },
+    cmd = { "jdtls" },
     filetypes = { "java" },
     root_markers = { "pom.xml", "build.gradle", "build.gradle.kts" },
     workspace_required = true,
@@ -267,7 +267,7 @@
         cargo = {
           allFeatures = true,
         },
-        checkOnSave = {
+        check = {
           command = "clippy",
         },
       },
