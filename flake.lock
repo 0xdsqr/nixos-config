@@ -92,11 +92,11 @@
     "datadog-lapdog": {
       "flake": false,
       "locked": {
-        "lastModified": 1795472664,
-        "narHash": "sha256-QOs9f30dCtKocFRZBwnyayg0VGQEPa++ZrdipKPeenY=",
+        "lastModified": 1796409226,
+        "narHash": "sha256-rXxLctf20yP/6chwDG+MXHpBPvmJ+Fm9kjzPbZjcBtA=",
         "owner": "DataDog",
         "repo": "homebrew-lapdog",
-        "rev": "aaffc8a85ed213acc083a0b89dc90a66e7f64cf5",
+        "rev": "292fda67e9c7f4254846137ebc70214ea6f6cc7d",
         "type": "github"
       },
       "original": {
@@ -108,11 +108,11 @@
     "datadog-pup": {
       "flake": false,
       "locked": {
-        "lastModified": 1796161666,
-        "narHash": "sha256-E69wfXRc0lcbPV8LlooabGizQ4aCFqUCSDyDCQYTays=",
+        "lastModified": 1796404223,
+        "narHash": "sha256-HlTRM31qGKtXJLDRcJLtvuKz4dv3mIkPOYagEP59uUo=",
         "owner": "datadog-labs",
         "repo": "homebrew-pack",
-        "rev": "51c79ff1ce3748e348fac3265b6e574e9281853f",
+        "rev": "8df2d9c57c5c6244221fc923deb66e6cf9b2de68",
         "type": "github"
       },
       "original": {
@@ -432,11 +432,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796304847,
-        "narHash": "sha256-3QpIqM7x31/6oApWcbkggLuuSMJ02ocYjVa56rTazco=",
+        "lastModified": 1796457409,
+        "narHash": "sha256-vQ8pvniB8O4lmnbnRLSdNwftScdDo4R8bjow/batupg=",
         "owner": "amaanq",
         "repo": "helium-flake",
-        "rev": "29b049bccaec988bc3b784b53dc338223ef796e1",
+        "rev": "7f4d3fce43fefc6e86ad6fff2f3a98f72f730263",
         "type": "github"
       },
       "original": {
@@ -530,11 +530,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1796360907,
-        "narHash": "sha256-mzVdB+1twJsHt2i1TCnhsgE1YBLPPTQV1F3/BrV/BKs=",
+        "lastModified": 1796457600,
+        "narHash": "sha256-CQUIrZitgk9Idh40y+Il2G06THeU2TpmACzscvkeNcw=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "1fe60db0f6d0b429a38e9084234ea3bc80b23d6c",
+        "rev": "5d75f890133bafdf18f524d2769b413f39b4728c",
         "type": "github"
       },
       "original": {
@@ -546,11 +546,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1796369916,
-        "narHash": "sha256-L45IP+mqX5hdB1YmehtfcdmBMixfd6X7emEtM5PiDk4=",
+        "lastModified": 1796457519,
+        "narHash": "sha256-ppO8wOtbf+Q8hwFCarkAarLga2kOfab1h5X5LNP6zXo=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "3c676a306b0ec51257f64c9f66495049e3acfefc",
+        "rev": "aa729dbf320dece756efa648052762be66c37538",
         "type": "github"
       },
       "original": {
@@ -562,11 +562,11 @@
     "i-have-adhd": {
       "flake": false,
       "locked": {
-        "lastModified": 1796142684,
-        "narHash": "sha256-yI2h/hKjkqL1cqfaILCgeOmbV52kpz8Hl04lRG3SIFk=",
+        "lastModified": 1796416521,
+        "narHash": "sha256-F5mHAi4bIMPe7vEERQSeSNRZCnkhziqGKZd7zVT7QB4=",
         "owner": "ayghri",
         "repo": "i-have-adhd",
-        "rev": "08ef2113990e2578f5f3097763211f0d53dc0f87",
+        "rev": "f53642f735fc59f0b869111816cdb9b2ee958820",
         "type": "github"
       },
       "original": {
@@ -781,11 +781,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796370350,
-        "narHash": "sha256-SA1bWJFJ6QUlwcOqrK1i+hEWx6SFjjwUQQDmM4SHfSU=",
+        "lastModified": 1796456932,
+        "narHash": "sha256-1kJwf2KGI+AJn9j9aa7CgP6J2FVmeXPMdYxcEJJFhOA=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "1c80a8e61f7d8a10a792636a87daa2848a86129c",
+        "rev": "99d24420c78678f67a0a5d3b0b41b493c52739a7",
         "type": "github"
       },
       "original": {
@@ -925,10 +925,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796326805,
-        "narHash": "sha256-F2/OBBCWdXLKe5s16eRDlCqkyZP8pWv4rUI7AsLuQ9E=",
+        "lastModified": 1796427000,
+        "narHash": "sha256-U67PCwZoLrB+VI0tMx8FLWVpM1kne939gooQi5a2Ifg=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.2949.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3024.tar.gz"
       },
       "original": {
         "type": "tarball",
