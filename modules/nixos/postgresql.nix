@@ -381,6 +381,15 @@
 
         environment.systemPackages = [ config.services.postgresql.package ];
 
+        # Postgres binds listenAddresses once, at start. If it starts while
+        # dhcpcd is (re)acquiring the lease, at boot or when a switch restarts
+        # networking, the LAN bind fails and it quietly serves localhost only.
+        # Let it bind addresses that are not up yet.
+        boot.kernel.sysctl = {
+          "net.ipv4.ip_nonlocal_bind" = 1;
+          "net.ipv6.ip_nonlocal_bind" = 1;
+        };
+
         services.postgresql = {
           enable = true;
           inherit (cfg) package;
