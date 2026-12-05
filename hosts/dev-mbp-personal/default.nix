@@ -117,6 +117,51 @@ in
               # `rex.host` entries are CLI-only (`rex -S pantheon ...`); Rex for
               # Mac keeps its own list, so add each once via Add Remote Host….
               hosts = rexHosts;
+
+              # Pinned over Rex.app's built-in shortcuts so app updates can't
+              # move them. cmd+ctrl combos belong to Hammerspoon.
+              binds = [
+                {
+                  key = "cmd+d";
+                  action = "pane.split.right";
+                }
+                {
+                  key = "cmd+shift+d";
+                  action = "pane.split.down";
+                }
+                {
+                  key = "cmd+alt+d";
+                  action = "pane.split.left";
+                }
+                {
+                  key = "cmd+alt+shift+d";
+                  action = "pane.split.up";
+                }
+                {
+                  key = "cmd+alt+left";
+                  action = "pane.focus.left";
+                }
+                {
+                  key = "cmd+alt+right";
+                  action = "pane.focus.right";
+                }
+                {
+                  key = "cmd+alt+up";
+                  action = "pane.focus.up";
+                }
+                {
+                  key = "cmd+alt+down";
+                  action = "pane.focus.down";
+                }
+                {
+                  key = "cmd+w";
+                  action = "client.close";
+                }
+                {
+                  key = "cmd+b";
+                  action = "client.sidebar.toggle";
+                }
+              ];
             };
             t3code.enable = true;
 
