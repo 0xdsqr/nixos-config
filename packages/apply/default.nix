@@ -2,7 +2,11 @@
   perSystem =
     { pkgs, system, ... }:
     let
-      nix = inputs.determinate.inputs.nix.packages.${system}.default;
+      # nixpkgs' Nix is on cache.nixos.org. Determinate's own build is only
+      # served by FlakeHub Cache, which needs a login, and without one the
+      # source build fails libgit2's tests on macOS. apply only needs
+      # `nix build` and `nix copy`, which any recent Nix provides.
+      inherit (pkgs) nix;
       darwin-rebuild = if pkgs.stdenv.hostPlatform.isDarwin then inputs.darwin.packages.${system}.darwin-rebuild else null;
       packageArgs = {
         inherit darwin-rebuild nix;
