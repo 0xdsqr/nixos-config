@@ -37,7 +37,10 @@ in
       { lib, pkgs, ... }: {
         imports =
           modules
-          ++ [ ../../profiles/observability/nixos.nix ]
+          ++ [
+            ../../profiles/observability/nixos.nix
+            ../../profiles/server/nixos.nix
+          ]
           ++ self.lib.collectNix {
             path = ./.;
             exclude = path: path == ./default.nix;
@@ -50,14 +53,11 @@ in
         allowedUnfreePackageNames = [ "vault-bin" ];
 
         dsqr.nixos = {
-          openssh.enable = true;
           postgresql = {
             enable = true;
             package = pkgs.postgresql_18;
           };
-          proxmox.enable = true;
           tailscale.enable = true;
-          user.enable = true;
         };
 
         services.postgresql.initdbArgs = lib.mkForce [
@@ -65,50 +65,6 @@ in
           "--encoding=UTF8"
           "--data-checksums"
         ];
-
-        home-manager.users.dsqr = {
-          programs.pi.enable = false;
-
-          dsqr.home = {
-            aws.enable = false;
-            bat.enable = false;
-            btop.enable = true;
-            claudeCode.enable = false;
-            codex.enable = false;
-            difftastic.enable = false;
-            hushlogin.enable = false;
-            neovim = {
-              enable = true;
-              initLua.enable = false;
-              packages.enable = false;
-              plugins.enable = false;
-            };
-            nu.enable = true;
-            opencode.enable = false;
-            ssh.enable = true;
-            starship.enable = true;
-            tailscale.enable = false;
-            versionControl.enable = true;
-            xdg.enable = true;
-
-            packages = {
-              containers.enable = false;
-              databases.enable = false;
-              debugging.enable = false;
-              kubernetes.enable = false;
-              media.enable = false;
-              networkTools.enable = true;
-              node.enable = false;
-              shellUtils.enable = true;
-              signing.enable = false;
-            };
-
-            desktop = {
-              browsers.helium.enable = false;
-              ghostty.enable = false;
-            };
-          };
-        };
 
         system.stateVersion = "25.05";
       }

@@ -34,10 +34,13 @@ in
     inherit hostName;
 
     modules = singleton (
-      { ... }: {
+      { lib, ... }: {
         imports =
           modules
-          ++ [ ../../profiles/observability/nixos.nix ]
+          ++ [
+            ../../profiles/observability/nixos.nix
+            ../../profiles/server/nixos.nix
+          ]
           ++ self.lib.collectNix {
             path = ./.;
             recursive = true;
@@ -47,45 +50,25 @@ in
         allowedUnfreePackageNames = [ "vault-bin" ];
 
         networking.hostName = hostName;
-        networking.dhcpcd.wait = "ipv4";
-        networking.nftables.enable = true;
         hardware.report = ./srv-lx-khaos.report.json;
 
         dsqr.nixos = {
-          fonts.enable = true;
-          openssh.enable = true;
-          proxmox.enable = true;
           restic = {
             enable = true;
             hosts = [ "srv-lx-backup" ];
             passwordAgeFile = ../srv-lx-beacon/restic.password.age;
           };
           tailscale.enable = true;
-          user.enable = true;
         };
 
         home-manager.users.dsqr.dsqr.home = {
-          aws.enable = false;
-          bat.enable = false;
-          claudeCode.enable = false;
-          codex.enable = false;
-          difftastic.enable = false;
-          hushlogin.enable = false;
-          opencode.enable = false;
-          rex.enable = true;
-
-          packages = {
-            containers.enable = false;
-            databases.enable = false;
-            debugging.enable = false;
-            kubernetes.enable = true;
-            media.enable = false;
-            node.enable = false;
-            signing.enable = false;
-          };
-
-          desktop = {
-            browsers.helium.enable = false;
+          # The build host also drives the k8s clusters.
+          packages.kubernetes.enable = lib.mkForce true;
+          rex = {
+            enable = true;
+            # The server profile leaves ~/.ssh/config unmanaged, so skip the
+            # client-side guard (same as pantheon).
+            sshGuard = false;
           };
         };
 
