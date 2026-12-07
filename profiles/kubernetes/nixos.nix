@@ -1,4 +1,10 @@
-{ config, lib, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (lib.modules) mkDefault mkIf mkOverride;
 
@@ -15,6 +21,10 @@ in
       enable = true;
       ciliumProxyFirewall.enable = true;
       kubelet.serverTlsBootstrap = true;
+
+      # kubeadm and kubelet come from the pinned nixpkgs-kubernetes input, not
+      # from the system nixpkgs. See the note on that input in flake.nix.
+      packages.kubernetes = inputs.nixpkgs-kubernetes.legacyPackages.${pkgs.stdenv.hostPlatform.system}.kubernetes;
     };
 
     # Cilium and Tailscale must share the iptables-nft compatibility layer.

@@ -24,6 +24,12 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # Kubernetes is pinned apart from nixpkgs so rebuilding a node can never
+    # move the cluster to a new minor version by accident. Upgrade on purpose
+    # (control plane first, with `kubeadm upgrade`), then bump this revision.
+    # Currently v1.36.3.
+    nixpkgs-kubernetes.url = "github:NixOS/nixpkgs/e72e4f299401a3689d4b3d5fc6496b11db7064eb";
+
     # Keep Exo's own locked Python/MLX stack. The nixpkgs package substitutes
     # stock MLX packages, but Exo pins distributed-inference fixes that the
     # two-node Apple-silicon cluster requires.
