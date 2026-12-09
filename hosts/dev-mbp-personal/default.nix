@@ -8,19 +8,20 @@ let
     ;
   inherit (nixLib.attrsets) attrValues filterAttrs mapAttrs';
   inherit (nixLib.lists) singleton;
-  inherit (nixLib.strings) removePrefix;
+  inherit (nixLib.strings) hasPrefix removePrefix;
 
   hostName = "dev-mbp-personal";
 
   # Every NixOS host runs the Rex login server on its tailnet name (see
-  # profiles/dsqr/nixos.nix), so derive the Rex hosts from the host list.
+  # profiles/dsqr/nixos.nix), and so does every Mac server (see
+  # profiles/mac-server/darwin.nix), so derive the Rex hosts from the host list.
   rexHosts = mapAttrs' (name: _: {
-    name = removePrefix "srv-lx-" name;
+    name = removePrefix "srv-mac-" (removePrefix "srv-lx-" name);
     value = {
       hostName = name;
       port = 7297;
     };
-  }) (filterAttrs (_: host: host.class == "nixos") self.hostDefinitions);
+  }) (filterAttrs (name: host: host.class == "nixos" || hasPrefix "srv-mac-" name) self.hostDefinitions);
 
   modules =
     attrValues commonModules

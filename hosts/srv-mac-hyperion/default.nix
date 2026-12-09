@@ -9,7 +9,7 @@ let
   inherit (nixLib.attrsets) attrValues;
   inherit (nixLib.lists) singleton;
 
-  hostName = "srv-mini-node-01";
+  hostName = "srv-mac-hyperion";
 
   modules =
     attrValues commonModules
@@ -17,7 +17,7 @@ let
     ++ [
       ../../profiles/dsqr/common.nix
       ../../profiles/dsqr/darwin.nix
-      ../../profiles/mini-server/darwin.nix
+      ../../profiles/mac-server/darwin.nix
       ../../profiles/observability/darwin.nix
     ]
     ++ singleton (self.lib.mkHomeManagerSharedModule homeModules);
@@ -37,9 +37,9 @@ in
       { ... }: {
         imports = modules;
 
-        dsqr.darwin.profiles.miniServer = {
-          enable = true;
-          monitoring.enable = true;
+        dsqr.darwin.grafana = {
+          alloy.enable = true;
+          loki.enable = true;
         };
 
         system.stateVersion = 5;
