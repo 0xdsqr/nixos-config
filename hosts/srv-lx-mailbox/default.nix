@@ -6,9 +6,9 @@ let
     nixLib
     nixosModules
     ;
-  inherit (nixLib.attrsets) attrValues removeAttrs;
+  inherit (nixLib.attrsets) attrValues;
   inherit (nixLib.lists) singleton;
-  inherit (nixLib.trivial) flip;
+  inherit (nixLib.modules) mkForce;
 
   hostMeta = self.lib.mkHostMeta {
     class = "nixos";
@@ -25,39 +25,10 @@ let
       ../../profiles/dsqr/nixos.nix
       ../../profiles/observability/nixos.nix
     ]
-    ++ singleton (
-      self.lib.mkHomeManagerSharedModule (
-        flip removeAttrs [
-          "aws"
-          "bat"
-          "cinny"
-          "claude-code"
-          "codex"
-          "window-manager"
-          "difftastic"
-          "discord"
-          "exo"
-          "google-chrome"
-          "hammerspoon"
-          "hushlogin"
-          "ollama"
-          "packages-containers"
-          "packages-databases"
-          "packages-debugging"
-          "packages-kubernetes"
-          "packages-media"
-          "packages-node"
-          "packages-signing"
-          "opencode"
-          "pi"
-          "signal"
-          "thunderbird"
-          "web-browser"
-        ] homeModules
-      )
-    );
+    ++ singleton (self.lib.mkHomeManagerSharedModule homeModules);
 
   systemModules = modules ++ [
+    ../../profiles/server/nixos.nix
     ./backup.nix
     ./stalwart.nix
     {
@@ -71,8 +42,8 @@ let
 
           loki.writeUrl = "http://srv-lx-beacon.tail72c837.ts.net:3100/loki/api/v1/push";
         };
-        fonts.enable = true;
-        openssh.enable = true;
+        # A Hetzner VPS, not a Proxmox guest: its NIC is enp1s0, not ens18.
+        proxmox.enable = mkForce false;
         restic = {
           enable = true;
           hosts = [ "srv-lx-backup" ];
@@ -80,7 +51,6 @@ let
           repositoryAddresses.srv-lx-backup = "srv-lx-backup.tail72c837.ts.net";
         };
         tailscale.enable = true;
-        user.enable = true;
       };
 
       disko.devices.disk.main = {
@@ -154,6 +124,11 @@ in
           enable = true;
           hostName = "srv-lx-mailbox-installer";
           targetHostName = "srv-lx-mailbox";
+        };
+
+        home-manager.users.dsqr.dsqr.home = {
+          claudeCode.enable = false;
+          opencode.enable = false;
         };
 
         system.stateVersion = "25.11";
