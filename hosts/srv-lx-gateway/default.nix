@@ -74,22 +74,6 @@ in
                 # Retry safe reads across a MetalLB VIP handoff; never replay writes.
                 retryReadRequests = true;
               };
-              "exo.home.arpa" = {
-                upstream = "http://10.10.30.100:52415";
-                basicAuth.users.dsqr = "$argon2id$v=19$m=47104,t=1,p=1$LNbI6VnTETiB3C4XeCVUxg$PcF044tqYCRPvimP8U0uV0bBAvjPaV3gLzeQvSz6pZw";
-                failover = {
-                  upstreams = [ "http://10.10.30.101:52415" ];
-                  healthUri = "/state";
-                };
-              };
-              "exo.service.home.arpa" = {
-                upstream = "http://10.10.30.100:52415";
-                basicAuth.users.dsqr = "$argon2id$v=19$m=47104,t=1,p=1$LNbI6VnTETiB3C4XeCVUxg$PcF044tqYCRPvimP8U0uV0bBAvjPaV3gLzeQvSz6pZw";
-                failover = {
-                  upstreams = [ "http://10.10.30.101:52415" ];
-                  healthUri = "/state";
-                };
-              };
               "grafana.home.arpa".upstream = "http://10.10.30.102:8000";
               "prometheus.home.arpa".upstream = "http://10.10.30.102:9090";
               "rustfs.home.arpa" = {

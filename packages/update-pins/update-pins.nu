@@ -8,7 +8,7 @@ const SKILL_INPUTS = ["i-have-adhd" "effect-skills"]
 # Flake inputs that should always track upstream: the skill inputs, Rex,
 # Helium, and the Homebrew/Datadog taps that pin cask and brew versions
 # (Grok Bot, Claude, ChatGPT, CodexBar, ...). Everything else (nixpkgs,
-# home-manager, exo's release tag, ...) moves through the update-flakes PR.
+# home-manager, ...) moves through the update-flakes PR.
 const TRACKED_INPUTS = [
   "i-have-adhd"
   "effect-skills"

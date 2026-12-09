@@ -82,30 +82,6 @@ in
 
           programs.pi = {
             enable = true;
-            models.providers.exo = {
-              baseUrl = "https://exo.service.home.arpa/v1";
-              api = "openai-completions";
-              apiKey = "!security find-generic-password -w -a dsqr -s exo.home.arpa";
-              authHeader = false;
-              headers.Authorization = "!password=\"$(security find-generic-password -w -a dsqr -s exo.home.arpa)\"; printf 'Basic %s' \"$(printf 'dsqr:%s' \"$password\" | base64)\"";
-              compat = {
-                supportsDeveloperRole = false;
-                supportsReasoningEffort = false;
-                thinkingFormat = "qwen";
-              };
-              models = [
-                {
-                  id = "mlx-community/Qwen3.5-122B-A10B-6bit";
-                  name = "Qwen3.5 122B A10B 6-bit (Exo)";
-                  input = [
-                    "text"
-                    "image"
-                  ];
-                  reasoning = true;
-                  contextWindow = 262144;
-                }
-              ];
-            };
             themes.dsqr-midnight.enable = true;
           };
 

@@ -1,10 +1,6 @@
 {
   description = "Dave's homelab";
   nixConfig = {
-    extra-substituters = [ "https://exo.cachix.org" ];
-
-    extra-trusted-public-keys = [ "exo.cachix.org-1:okq7hl624TBeAR3kV+g39dUFSiaZgLRkLsFBCuJ2NZI=" ];
-
     experimental-features = [
       "flakes"
       "nix-command"
@@ -29,11 +25,6 @@
     # (control plane first, with `kubeadm upgrade`), then bump this revision.
     # Currently v1.36.3.
     nixpkgs-kubernetes.url = "github:NixOS/nixpkgs/e72e4f299401a3689d4b3d5fc6496b11db7064eb";
-
-    # Keep Exo's own locked Python/MLX stack. The nixpkgs package substitutes
-    # stock MLX packages, but Exo pins distributed-inference fixes that the
-    # two-node Apple-silicon cluster requires.
-    exo.url = "github:exo-explore/exo/v1.0.71";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 

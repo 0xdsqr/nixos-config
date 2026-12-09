@@ -2,7 +2,7 @@
   flake.darwinModules."grafana-alloy-loki" =
     { config, lib, ... }:
     let
-      inherit (lib.lists) optional singleton;
+      inherit (lib.lists) singleton;
       inherit (lib.modules) mkAfter mkIf;
       inherit (lib.options) mkEnableOption mkOption;
       inherit (lib.types)
@@ -29,22 +29,6 @@
           type = listOf lines;
           default = [ ];
           description = "Additional Loki-related Alloy config appended after the generated Darwin log pipeline.";
-        };
-
-        exo = {
-          enable = mkEnableOption "Exo log shipping";
-
-          user = mkOption {
-            type = str;
-            default = config.dsqr.darwin.personal.user.name;
-            description = "User account running the Exo launchd agent.";
-          };
-
-          logPath = mkOption {
-            type = str;
-            default = "/Users/${lokiCfg.exo.user}/Library/Logs/exo/exo.log";
-            description = "Exo log file tailed by Alloy.";
-          };
         };
       };
 
@@ -121,27 +105,6 @@
                     __path__   = "/var/log/grafana-alloy/alloy.log",
                     "job"      = "grafana-alloy",
                     "unit"     = "grafana-alloy",
-                    "instance" = "${alloyCfg.instance}",
-                    "host"     = "${alloyCfg.instance}",
-                    "role"     = "${alloyCfg.role}",
-                    "env"      = "${alloyCfg.environment}",
-                    "os"       = "macos",
-                  },
-                ]
-                forward_to = [loki.write.primary.receiver]
-
-                file_match {
-                  enabled = true
-                }
-              }
-            ''
-            ++ optional lokiCfg.exo.enable /* alloy */ ''
-              loki.source.file "exo_log" {
-                targets = [
-                  {
-                    __path__   = "${lokiCfg.exo.logPath}",
-                    "job"      = "exo",
-                    "unit"     = "exo",
                     "instance" = "${alloyCfg.instance}",
                     "host"     = "${alloyCfg.instance}",
                     "role"     = "${alloyCfg.role}",
