@@ -37,7 +37,10 @@ in
       { ... }: {
         imports =
           modules
-          ++ [ ../../profiles/observability/nixos.nix ]
+          ++ [
+            ../../profiles/observability/nixos.nix
+            ../../profiles/server/nixos.nix
+          ]
           ++ self.lib.collectNix {
             path = ./.;
             exclude = path: path == ./default.nix;
@@ -47,9 +50,6 @@ in
         hardware.report = ./srv-lx-beacon.report.json;
 
         dsqr.nixos = {
-          fonts.enable = true;
-          openssh.enable = true;
-          proxmox.enable = true;
           restic = {
             enable = true;
             hosts = [ "srv-lx-backup" ];
@@ -58,31 +58,15 @@ in
             passwordAgeFile = ./restic-repository.password.age;
           };
           tailscale.enable = true;
-          user.enable = true;
         };
 
-        home-manager.users.dsqr.dsqr.home = {
-          aws.enable = false;
-          bat.enable = false;
-          claudeCode.enable = false;
-          codex.enable = false;
-          difftastic.enable = false;
-          hushlogin.enable = false;
-          opencode.enable = false;
-
-          packages = {
-            containers.enable = false;
-            databases.enable = false;
-            debugging.enable = false;
-            kubernetes.enable = false;
-            media.enable = false;
-            node.enable = false;
-            signing.enable = false;
-          };
-
-          desktop = {
-            browsers.helium.enable = false;
-          };
+        # Grafana, Mimir, Tempo, Pyroscope, Alloy and Caddy bind 10.10.30.102
+        # once, at start. If one restarts while dhcpcd is (re)acquiring the
+        # lease, at boot or during a switch, its bind fails. Let them bind
+        # the address before it is up (same fix as knox's Postgres).
+        boot.kernel.sysctl = {
+          "net.ipv4.ip_nonlocal_bind" = 1;
+          "net.ipv6.ip_nonlocal_bind" = 1;
         };
 
         networking.firewall.extraInputRules = ''
@@ -92,8 +76,6 @@ in
           iifname "ens18" ip saddr 10.10.30.1/32 ip daddr 10.10.30.102 tcp dport 1514 accept
           iifname "tailscale0" ip saddr 100.125.141.48/32 tcp dport 1515 accept
         '';
-        networking.dhcpcd.wait = "ipv4";
-        networking.nftables.enable = true;
 
         system.stateVersion = "25.05";
       }
