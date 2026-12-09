@@ -236,7 +236,7 @@ writeShellApplication {
           ${nix}/bin/nix --accept-flake-config build \
             --no-link \
             --print-out-paths \
-            ${escapeShellArg "${repoRoot}"}#darwinConfigurations."$host".system
+            path:${escapeShellArg "${repoRoot}"}#darwinConfigurations."$host".system
         )"
 
         if (( dry_run == 1 )); then
@@ -308,7 +308,7 @@ writeShellApplication {
       if (( dry_run == 1 )); then
         exec ${nh}/bin/nh darwin switch path:${escapeShellArg "${repoRoot}"} --hostname "$host" --accept-flake-config --dry
       fi
-      exec sudo "''${sudo_args[@]}" ${darwinRebuild} switch --flake ${escapeShellArg "${repoRoot}"}#"$host"
+      exec sudo "''${sudo_args[@]}" ${darwinRebuild} switch --flake path:${escapeShellArg "${repoRoot}"}#"$host"
     fi
 
     nh_args=(
