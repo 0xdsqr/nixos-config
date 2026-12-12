@@ -16,6 +16,12 @@ let
   hash = "sha256-sR8dtnMN4GgSDIxpHf184n5LmclPPLGXsw+twSI/IlE=";
   pnpmDepsHash = "sha256-K7j5WuvXwTOWtK1o17e1Eh540BZtIm/8tvA8g1FHDnM=";
   cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
+  # T3 Code pins its pnpm in package.json (packageManager), and nightlies move
+  # past nixpkgs' pnpm_12, which then rejects the lockfile. Build the pinned
+  # version; update-pins keeps these in step with each T3 Code bump.
+  pnpmVersion = "0";
+  pnpmSrcHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+  pnpmCargoHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
   wrapperArgs = [
     "--set-default"
     "NODE_EXTRA_CA_CERTS"
@@ -26,6 +32,14 @@ let
     "CLAUDE_CONFIG_DIR"
     claudeConfigDir
   ];
+
+  pnpm = pnpm_12.override {
+    version = pnpmVersion;
+    srcHash = pnpmSrcHash;
+    cargoHash = pnpmCargoHash;
+    # nixpkgs' patches target its own pnpm release.
+    cargoPatches = [ ];
+  };
 
   src = fetchFromGitHub {
     owner = "pingdotgg";
@@ -43,7 +57,9 @@ let
       # SPDX cache seeding is covered by preBuild below.
       postPatch = "";
       # The desktop build compiles a libsecret helper (native/browser-secret) on Linux.
-      nativeBuildInputs = prev.nativeBuildInputs ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
+      nativeBuildInputs =
+        map (input: if (input.pname or "") == "pnpm" then pnpm else input) prev.nativeBuildInputs
+        ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
       buildInputs = (prev.buildInputs or [ ]) ++ lib.optionals stdenv.hostPlatform.isLinux [ libsecret ];
       # The third-party-licenses plugin downloads SPDX texts during the build, which
       # the sandbox blocks; seed its cache from nixpkgs for whatever version it pins.
@@ -62,9 +78,8 @@ let
         pnpm run build:desktop
         runHook postBuild
       '';
-      # Match nixpkgs' build hooks and upstream's packageManager (pnpm 12).
       pnpmDeps = fetchPnpmDeps {
-        pnpm = pnpm_12;
+        inherit pnpm;
         inherit (final)
           pname
           version
@@ -96,6 +111,11 @@ let
   };
 in
 wrapped.overrideAttrs (prev: {
+  # Exposed so update-pins can resolve the pinned pnpm's Cargo hash.
+  passthru = (prev.passthru or { }) // {
+    inherit pnpm;
+  };
+
   # Finder-launched apps do not reliably inherit Home Manager's shell
   # environment. Give T3's Electron/Node process the host CA bundle directly
   # so private roots added through security.pki are available to Claude Code.

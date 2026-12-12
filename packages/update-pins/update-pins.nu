@@ -188,6 +188,16 @@ def update-t3code [] {
   try {
     replace-field $file "version" $latest
     replace-field $file "hash" (gh-prefetch "pingdotgg" "t3code" $tag)
+    # Build the pnpm this release pins; nixpkgs' pnpm can lag behind it.
+    let manifest = (http get --raw $"https://raw.githubusercontent.com/pingdotgg/t3code/($tag)/package.json" | from json)
+    let pnpm = ($manifest.packageManager | str replace --regex '^pnpm@' '' | split row '+' | first)
+    if $pnpm != (nix-field $file "pnpmVersion") {
+      print $"t3code pnpm -> ($pnpm)"
+      replace-field $file "pnpmVersion" $pnpm
+      replace-field $file "pnpmSrcHash" (gh-prefetch "pnpm" "pnpm" $"v($pnpm)")
+      replace-field $file "pnpmCargoHash" $FAKE
+      replace-field $file "pnpmCargoHash" (build-got "t3code.pnpm.cargoDeps")
+    }
     replace-field $file "pnpmDepsHash" $FAKE
     replace-field $file "pnpmDepsHash" (build-got "t3code.unwrapped.pnpmDeps")
     replace-field $file "cargoHash" $FAKE
