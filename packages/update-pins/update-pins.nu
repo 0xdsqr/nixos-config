@@ -69,7 +69,14 @@ def gh-prefetch [owner: string, repo: string, rev: string] {
 # Build an attr with a fake hash in place and recover the real one from the error.
 def build-got [attr: string] {
   let res = (do { ^nix build $"(repo-root)#($attr)" --no-link } | complete)
-  parse-got ($res.stdout + $res.stderr)
+  let output = ($res.stdout + $res.stderr)
+  try {
+    parse-got $output
+  } catch {
+    # Show why the build failed instead of only saying no hash came back.
+    let tail = ($output | lines | last 25 | str join "\n")
+    error make { msg: $"Nix did not report a fixed-output hash mismatch for ($attr):\n($tail)" }
+  }
 }
 
 def update-claude-code [] {
@@ -217,6 +224,40 @@ def update-inputs [] {
   ^nix flake update --flake (repo-root) ...$TRACKED_INPUTS
 }
 
+# Run every updater. One broken package must not hold back the others, so a
+# failure is recorded and the rest still run. With UPDATE_PINS_FAILURES set,
+# the failed names are written there and the command exits cleanly, so CI can
+# commit what did update and then fail the run; otherwise it errors at the end.
+def update-all [] {
+  let updaters = [
+    { name: "claude-code", run: {|| update-claude-code } }
+    { name: "codex", run: {|| update-codex } }
+    { name: "opencode", run: {|| update-opencode } }
+    { name: "pi", run: {|| update-pi } }
+    { name: "t3code", run: {|| update-t3code } }
+    { name: "hermes", run: {|| update-hermes } }
+    { name: "inputs", run: {|| update-inputs } }
+  ]
+  let failed = ($updaters | each {|updater|
+    try {
+      do $updater.run
+      null
+    } catch {|err|
+      print --stderr $"($updater.name) update failed: ($err.msg)"
+      $updater.name
+    }
+  } | compact)
+
+  if ($failed | is-empty) { return }
+  let summary = $"updates failed: ($failed | str join ', ')"
+  let report = ($env.UPDATE_PINS_FAILURES? | default "")
+  if ($report | is-empty) {
+    error make { msg: $summary }
+  }
+  $failed | str join "\n" | save --force $report
+  print --stderr $summary
+}
+
 def main [pkg: string = "all"] {
   match $pkg {
     "claude-code" => { update-claude-code }
@@ -227,15 +268,7 @@ def main [pkg: string = "all"] {
     "skills" => { update-skills }
     "hermes" => { update-hermes }
     "inputs" => { update-inputs }
-    "all" => {
-      update-claude-code
-      update-codex
-      update-opencode
-      update-pi
-      update-t3code
-      update-hermes
-      update-inputs
-    }
+    "all" => { update-all }
     _ => {
       print "usage: update-pins [claude-code|codex|opencode|pi|t3code|hermes|skills|inputs|all]"
       exit 1

@@ -32,6 +32,9 @@ jobs:
       - name: Bump pinned versions
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Failed updaters are listed here instead of stopping the run, so
+          # the packages that did update still get committed below.
+          UPDATE_PINS_FAILURES: ${{ runner.temp }}/update-pins-failures
         run: nix run .#update-pins -- all
       - name: Verify updater coverage
         run: |
@@ -100,3 +103,11 @@ jobs:
           # dispatch the builds and the host-eval checks for the bumped inputs.
           gh workflow run build-agents.yml --ref master
           gh workflow run check.yml --ref master
+      - name: Fail if an updater failed
+        if: always()
+        run: |
+          report="${{ runner.temp }}/update-pins-failures"
+          if [[ -s "$report" ]]; then
+            echo "::error::update-pins failed for: $(paste -sd, "$report")"
+            exit 1
+          fi
