@@ -10,6 +10,7 @@
   pnpm_12,
   rustPlatform,
   spdx-license-list-data,
+  zstd,
 }:
 let
   version = "0.1.14";
@@ -33,13 +34,18 @@ let
     claudeConfigDir
   ];
 
-  pnpm = pnpm_12.override {
-    version = pnpmVersion;
-    srcHash = pnpmSrcHash;
-    cargoHash = pnpmCargoHash;
-    # nixpkgs' patches target its own pnpm release.
-    cargoPatches = [ ];
-  };
+  pnpm =
+    (pnpm_12.override {
+      version = pnpmVersion;
+      srcHash = pnpmSrcHash;
+      cargoHash = pnpmCargoHash;
+      # nixpkgs' patches target its own pnpm release.
+      cargoPatches = [ ];
+    }).overrideAttrs
+      (prev: {
+        # Newer pnpm links the system zstd (zstd-sys), which nixpkgs' build omits.
+        buildInputs = prev.buildInputs ++ [ zstd ];
+      });
 
   src = fetchFromGitHub {
     owner = "pingdotgg";
