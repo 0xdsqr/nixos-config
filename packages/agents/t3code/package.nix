@@ -13,16 +13,16 @@
   zstd,
 }:
 let
-  version = "0.1.14";
-  hash = "sha256-sR8dtnMN4GgSDIxpHf184n5LmclPPLGXsw+twSI/IlE=";
-  pnpmDepsHash = "sha256-K7j5WuvXwTOWtK1o17e1Eh540BZtIm/8tvA8g1FHDnM=";
+  version = "0.1.16-nightly.20261212.6093";
+  hash = "sha256-4gBpkcccb+rfnuKvHy5rBLmN7sSSpimedzpdgLGN50w=";
+  pnpmDepsHash = "sha256-c+f8Ujd2FI5xXz8ulfLNQa0zY0VpFD1pTzRX7jLHO7Y=";
   cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
   # T3 Code pins its pnpm in package.json (packageManager), and nightlies move
   # past nixpkgs' pnpm_12, which then rejects the lockfile. Build the pinned
   # version; update-pins keeps these in step with each T3 Code bump.
-  pnpmVersion = "0";
-  pnpmSrcHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-  pnpmCargoHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+  pnpmVersion = "12.26.0";
+  pnpmSrcHash = "sha256-2tfLwn9otsByuIEozksOVV9f7jcPhIkVveMd6CfkQdc=";
+  pnpmCargoHash = "sha256-VIwECY9es+86zTHN6nI+E8AakBn+1aB1+U0jbcV2H88=";
   wrapperArgs = [
     "--set-default"
     "NODE_EXTRA_CA_CERTS"
