@@ -122,6 +122,30 @@
               StandardOutPath = "/var/log/tailscaled-autoconnect.log";
             };
           };
+
+          # tailscaled writes /etc/resolver/<tailnet> files itself, ts.net
+          # included. nix-darwin also links /etc/resolver/ts.net, and
+          # tailscaled refuses to write through that link, which leaves a
+          # DNS health warning. Let tailscaled own it.
+          environment.etc."resolver/ts.net".enable = false;
+
+          # tailscaled only reads the OS host name at startup, so a renamed
+          # Mac keeps its old tailnet name. Set it explicitly once
+          # tailscaled is connected; launchd retries until that works.
+          launchd.daemons.tailscaled-hostname = {
+            script = ''
+              ${getExe cfg.daemon.package} wait
+              exec ${getExe cfg.daemon.package} set --hostname=${lib.escapeShellArg hostName}
+            '';
+            serviceConfig = {
+              Label = "com.tailscale.tailscaled-hostname";
+              RunAtLoad = true;
+              KeepAlive.SuccessfulExit = false;
+              ThrottleInterval = 10;
+              StandardErrorPath = "/var/log/tailscaled-hostname.log";
+              StandardOutPath = "/var/log/tailscaled-hostname.log";
+            };
+          };
         })
       ]);
     };
