@@ -402,11 +402,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797045321,
-        "narHash": "sha256-iHxc+AR5NmpzkTJ1d2aXJSdc+qiSgQrKNKwX4Ef554E=",
+        "lastModified": 1797045913,
+        "narHash": "sha256-tLNMoSVBt+BpSYbjyBvhWrA6HLz+n52SmL1/e9Hjvl8=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "846bf77e87e68a9b0aa8bc142d6b84db038f73fc",
+        "rev": "b7871eed2debb2f5c4255c7c4dad6c04ea4bdccd",
         "type": "github"
       },
       "original": {
