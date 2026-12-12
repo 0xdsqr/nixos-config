@@ -7,7 +7,7 @@
   fetchPnpmDeps,
   libsecret,
   pkg-config,
-  pnpm_11,
+  pnpm_12,
   rustPlatform,
   spdx-license-list-data,
 }:
@@ -37,6 +37,11 @@ let
   unwrapped = t3code.unwrapped.overrideAttrs (
     final: prev: {
       inherit version src;
+      # nixpkgs packages an older release and rewrites the Vite dev host from
+      # "localhost" to "127.0.0.1". Upstream defaults to "127.0.0.1" itself
+      # since 0.1.14 and the line it matched is gone, so skip that patch. Its
+      # SPDX cache seeding is covered by preBuild below.
+      postPatch = "";
       # The desktop build compiles a libsecret helper (native/browser-secret) on Linux.
       nativeBuildInputs = prev.nativeBuildInputs ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
       buildInputs = (prev.buildInputs or [ ]) ++ lib.optionals stdenv.hostPlatform.isLinux [ libsecret ];
@@ -57,15 +62,16 @@ let
         pnpm run build:desktop
         runHook postBuild
       '';
+      # Match nixpkgs' build hooks and upstream's packageManager (pnpm 12).
       pnpmDeps = fetchPnpmDeps {
-        pnpm = pnpm_11;
+        pnpm = pnpm_12;
         inherit (final)
           pname
           version
           src
           pnpmWorkspaces
           ;
-        fetcherVersion = 4;
+        fetcherVersion = 5;
         hash = pnpmDepsHash;
       };
     }
@@ -73,6 +79,9 @@ let
 
   resourceMonitor = t3code.resourceMonitor.overrideAttrs (_: {
     inherit version src;
+    # This test compares its own readings with /bin/ps, which the macOS build
+    # sandbox does not provide.
+    checkFlags = [ "--skip=mac_process_identities::reports_the_same_process_group_and_start_second_as_ps" ];
     cargoDeps = rustPlatform.fetchCargoVendor {
       pname = "t3code-resource-monitor";
       inherit version src;
