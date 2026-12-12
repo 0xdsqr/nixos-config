@@ -13,10 +13,10 @@
   writeText,
 }:
 let
-  version = "1.8.0";
-  hash = "sha256-2ED0qTKjbaIRfHq5Y8Rj72gGQHsTWwtDz3/cT5MwHc0=";
-  modelDataHash = "sha256-X4sAL/Djj9e21GN8S8BmC6XQuDNQIBMmOCf9n0COvLw=";
-  npmDepsHash = "sha256-x0Xt49WRUeMpDuT/tnoFdj7Vc6oQqExXVEYILZxi0DM=";
+  version = "1.10.0";
+  hash = "sha256-ip/MzyjVi29f2MoYCYYPIN3UpeUmAElD2U7D/h5A6KE=";
+  modelDataHash = "sha256-9CBEAIPUAZ6VfrqoytZ9gYc8ZmIy8Ii5vE3UrlWNfBE=";
+  npmDepsHash = "sha256-4eCwgcMUAJ8nGeG+WJ0c3kbBzjQLMN7maexnswCbJYM=";
 
   themeFiles = lib.mapAttrs (name: definition: writeText "${name}.json" (builtins.toJSON definition)) (import ./themes);
   themes = linkFarm "pi-themes-${version}" (
