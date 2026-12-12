@@ -93,11 +93,11 @@
     "datadog-pup": {
       "flake": false,
       "locked": {
-        "lastModified": 1796404223,
-        "narHash": "sha256-HlTRM31qGKtXJLDRcJLtvuKz4dv3mIkPOYagEP59uUo=",
+        "lastModified": 1797008796,
+        "narHash": "sha256-Nk0KRrJRgfiotrnDYhH8Fe6lye46o6XfS2M0713zMzk=",
         "owner": "datadog-labs",
         "repo": "homebrew-pack",
-        "rev": "8df2d9c57c5c6244221fc923deb66e6cf9b2de68",
+        "rev": "b65b577c18df06c7bab99b6a9d784a5564f7ea6b",
         "type": "github"
       },
       "original": {
@@ -236,7 +236,7 @@
         "url": "https://flakehub.com/f/hercules-ci/flake-parts/0.1"
       }
     },
-    "flake-parts_3": {
+    "flake-parts_2": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
       },
@@ -254,7 +254,7 @@
         "type": "github"
       }
     },
-    "flake-parts_4": {
+    "flake-parts_3": {
       "inputs": {
         "nixpkgs-lib": [
           "hermes-agent",
@@ -304,11 +304,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796457409,
-        "narHash": "sha256-vQ8pvniB8O4lmnbnRLSdNwftScdDo4R8bjow/batupg=",
+        "lastModified": 1797010493,
+        "narHash": "sha256-ksdN067di8A+iNAeo9kk+qK6xcIVGfNq0x3HMjarAP8=",
         "owner": "amaanq",
         "repo": "helium-flake",
-        "rev": "7f4d3fce43fefc6e86ad6fff2f3a98f72f730263",
+        "rev": "1f35bf550d7416f6ce593dfc116f4728b11ab971",
         "type": "github"
       },
       "original": {
@@ -319,24 +319,24 @@
     },
     "hermes-agent": {
       "inputs": {
-        "flake-parts": "flake-parts_4",
+        "flake-parts": "flake-parts_3",
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs_4",
-        "pyproject-build-systems": "pyproject-build-systems_2",
-        "pyproject-nix": "pyproject-nix_2",
-        "uv2nix": "uv2nix_2"
+        "nixpkgs": "nixpkgs_3",
+        "pyproject-build-systems": "pyproject-build-systems",
+        "pyproject-nix": "pyproject-nix",
+        "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796185231,
-        "narHash": "sha256-JBD+DHrGYAkJBwvOeD2qgSGCYfSpTbxHUgYkW1hm+jA=",
+        "lastModified": 1796952359,
+        "narHash": "sha256-T0oEpR37+kQ6WplZ9SuYYX6PaPf55V12LuNW3aykIrE=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "a6d60eda2aa6d0bf59189a79647ca8e35600a141",
+        "rev": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
         "type": "github"
       },
       "original": {
         "owner": "NousResearch",
-        "ref": "v0.23.6",
+        "ref": "v1.0.2",
         "repo": "hermes-agent",
         "type": "github"
       }
@@ -402,11 +402,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1796618905,
-        "narHash": "sha256-cXIUqsBm7ebIoMGfsKA3qfu0SJQqJ6005yHYG1S9Zsw=",
+        "lastModified": 1797045321,
+        "narHash": "sha256-iHxc+AR5NmpzkTJ1d2aXJSdc+qiSgQrKNKwX4Ef554E=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "8144a864f221492df8b4374920aa68ec62a36eab",
+        "rev": "846bf77e87e68a9b0aa8bc142d6b84db038f73fc",
         "type": "github"
       },
       "original": {
@@ -418,11 +418,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1796627393,
-        "narHash": "sha256-RNXuEtQ5mOzaF/xZfdjDdVbzFFvqRhA6tAgaMqaqIyU=",
+        "lastModified": 1797045286,
+        "narHash": "sha256-HvYg5t5S0F8C1nP5yemJYjBpABSsYyqkhAz9jyOX62A=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "0e822ad536242c3c6ef1e5f57a3f680db0b06c11",
+        "rev": "9d00bce56da78885fd66ad36af0b1ecf0287847a",
         "type": "github"
       },
       "original": {
@@ -434,11 +434,11 @@
     "i-have-adhd": {
       "flake": false,
       "locked": {
-        "lastModified": 1796533643,
-        "narHash": "sha256-8PoFoheXePJhC+0X72/RE7DnoL+G5mdz/2YthijkAWw=",
+        "lastModified": 1796882999,
+        "narHash": "sha256-CflypQ4xAqRdxFW9/PaPawlDcl1r80Se/qdPxitKbB8=",
         "owner": "ayghri",
         "repo": "i-have-adhd",
-        "rev": "cac5dd3efd9edbc241056c5059e0d7cf6da89311",
+        "rev": "658a9d0ff51e087300d864d8fa3569426337f997",
         "type": "github"
       },
       "original": {
@@ -593,7 +593,7 @@
         "url": "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1792502884,
         "narHash": "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA=",
@@ -609,7 +609,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1795911899,
         "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
@@ -632,11 +632,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796622865,
-        "narHash": "sha256-QGs7miAEgQW/6eaPpXAYaxghWn3B5CwZZiIAdXEAwLQ=",
+        "lastModified": 1797044801,
+        "narHash": "sha256-BDLEmJrLlCmcxiQn9JJJXF54H9LKHF8JHatO1+PRffI=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "959af890d6747e78116ff36bd78b7ccd040549e5",
+        "rev": "941bcbe34bb3022d0887ae3a38fdd7d1d73ef759",
         "type": "github"
       },
       "original": {
@@ -645,7 +645,7 @@
         "type": "github"
       }
     },
-    "pyproject-build-systems_2": {
+    "pyproject-build-systems": {
       "inputs": {
         "nixpkgs": [
           "hermes-agent",
@@ -674,7 +674,7 @@
         "type": "github"
       }
     },
-    "pyproject-nix_2": {
+    "pyproject-nix": {
       "inputs": {
         "nixpkgs": [
           "hermes-agent",
@@ -702,10 +702,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796578951,
-        "narHash": "sha256-ThDJM/2uAe6utb4ik9K8uJFqkhwX/tVCk1r+u4300Oo=",
+        "lastModified": 1797033738,
+        "narHash": "sha256-Di5UsftYILzeRBISrX6zw61P/5tYTLnbjQ4LogGDc9I=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3043.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3175.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -721,7 +721,7 @@
         "determinate": "determinate",
         "disko": "disko",
         "effect-skills": "effect-skills",
-        "flake-parts": "flake-parts_3",
+        "flake-parts": "flake-parts_2",
         "helium": "helium",
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager_2",
@@ -731,12 +731,12 @@
         "i-have-adhd": "i-have-adhd",
         "nix-homebrew": "nix-homebrew",
         "nixos-facter": "nixos-facter",
-        "nixpkgs": "nixpkgs_5",
+        "nixpkgs": "nixpkgs_4",
         "nixpkgs-kubernetes": "nixpkgs-kubernetes",
         "opencode": "opencode",
         "rex": "rex",
         "rustfs": "rustfs",
-        "treefmt-nix": "treefmt-nix_2",
+        "treefmt-nix": "treefmt-nix",
         "ublock": "ublock"
       }
     },
@@ -760,7 +760,7 @@
         "type": "github"
       }
     },
-    "treefmt-nix_2": {
+    "treefmt-nix": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
@@ -796,7 +796,7 @@
         "type": "github"
       }
     },
-    "uv2nix_2": {
+    "uv2nix": {
       "inputs": {
         "nixpkgs": [
           "hermes-agent",
