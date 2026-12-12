@@ -7,7 +7,12 @@
       ...
     }:
     let
-      inherit (lib.attrsets) attrNames filterAttrs mapAttrs optionalAttrs;
+      inherit (lib.attrsets)
+        attrNames
+        filterAttrs
+        mapAttrs
+        optionalAttrs
+        ;
       inherit (lib.lists) elem optional;
       inherit (lib.modules) mkDefault mkIf mkMerge;
       inherit (lib.options) mkEnableOption mkOption;
@@ -31,52 +36,50 @@
         "opencode"
       ]);
 
-      serverModule =
-        { name, ... }:
-        {
-          options = {
-            enable = mkEnableOption "the ${name} MCP server" // {
-              default = true;
-            };
+      serverModule = { name, ... }: {
+        options = {
+          enable = mkEnableOption "the ${name} MCP server" // {
+            default = true;
+          };
 
-            targets = mkOption {
-              type = targetType;
-              default = cfg.defaultTargets;
-              defaultText = lib.literalExpression "config.dsqr.home.agentMcp.defaultTargets";
-              description = "Agent runtimes that get the ${name} MCP server.";
-            };
+          targets = mkOption {
+            type = targetType;
+            default = cfg.defaultTargets;
+            defaultText = lib.literalExpression "config.dsqr.home.agentMcp.defaultTargets";
+            description = "Agent runtimes that get the ${name} MCP server.";
+          };
 
-            url = mkOption {
-              type = nullOr str;
-              default = null;
-              description = "Remote (streamable HTTP) server URL. Mutually exclusive with `command`.";
-            };
+          url = mkOption {
+            type = nullOr str;
+            default = null;
+            description = "Remote (streamable HTTP) server URL. Mutually exclusive with `command`.";
+          };
 
-            headers = mkOption {
-              type = attrsOf str;
-              default = { };
-              description = "HTTP headers sent to a remote server.";
-            };
+          headers = mkOption {
+            type = attrsOf str;
+            default = { };
+            description = "HTTP headers sent to a remote server.";
+          };
 
-            command = mkOption {
-              type = nullOr str;
-              default = null;
-              description = "Executable for a local stdio server. Mutually exclusive with `url`.";
-            };
+          command = mkOption {
+            type = nullOr str;
+            default = null;
+            description = "Executable for a local stdio server. Mutually exclusive with `url`.";
+          };
 
-            args = mkOption {
-              type = listOf str;
-              default = [ ];
-              description = "Arguments for a local stdio server.";
-            };
+          args = mkOption {
+            type = listOf str;
+            default = [ ];
+            description = "Arguments for a local stdio server.";
+          };
 
-            env = mkOption {
-              type = attrsOf str;
-              default = { };
-              description = "Environment for a local stdio server.";
-            };
+          env = mkOption {
+            type = attrsOf str;
+            default = { };
+            description = "Environment for a local stdio server.";
           };
         };
+      };
 
       serversFor = target: filterAttrs (_: server: server.enable && elem target server.targets) cfg.servers;
 
@@ -173,9 +176,7 @@
           }) (attrNames cfg.servers);
         }
 
-        (mkIf (claudeServers != { }) {
-          xdg.configFile."claude-code/skills/dsqr-mcp".source = claudePlugin;
-        })
+        (mkIf (claudeServers != { }) { xdg.configFile."claude-code/skills/dsqr-mcp".source = claudePlugin; })
 
         # Home Manager merges these into Codex's mutable config.toml, so
         # project trust and other runtime state survive activation.

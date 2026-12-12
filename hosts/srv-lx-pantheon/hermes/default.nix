@@ -232,8 +232,7 @@ in
 
   # The browser tool resolves Chromium from its own downloads unless this
   # override is set; one gateway process serves every profile.
-  systemd.services.hermes-agent.environment.AGENT_BROWSER_EXECUTABLE_PATH =
-    lib.getExe pkgs.chromium;
+  systemd.services.hermes-agent.environment.AGENT_BROWSER_EXECUTABLE_PATH = lib.getExe pkgs.chromium;
 
   age.secrets.hermes-providers-environment = {
     file = ../hermes-providers.env.age;

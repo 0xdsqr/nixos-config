@@ -105,47 +105,45 @@
         # since v0.23). Make the default profile's choice explicit.
         services.hermes-agent.settings.gateway.multiplex_profiles = true;
 
-        system.activationScripts.hermes-agent-profiles =
-          lib.stringAfter ([ "hermes-agent-setup" ] ++ secretsActivationDeps)
-            (
-              concatStringsSep "\n" (
-                mapAttrsToList (
-                  name: profile:
-                  let
-                    home = profileHome name;
-                  in
-                  /* bash */ ''
-                    if [[ ! -d ${home} ]]; then
-                      ${pkgs.util-linux}/bin/runuser -u ${upstream.user} -- \
-                        env HOME=${upstream.stateDir} HERMES_HOME=${upstream.stateDir}/.hermes \
-                        ${getExe upstream.package} profile create ${name} --no-alias
-                    fi
+        system.activationScripts.hermes-agent-profiles = lib.stringAfter ([ "hermes-agent-setup" ] ++ secretsActivationDeps) (
+          concatStringsSep "\n" (
+            mapAttrsToList (
+              name: profile:
+              let
+                home = profileHome name;
+              in
+              /* bash */ ''
+                if [[ ! -d ${home} ]]; then
+                  ${pkgs.util-linux}/bin/runuser -u ${upstream.user} -- \
+                    env HOME=${upstream.stateDir} HERMES_HOME=${upstream.stateDir}/.hermes \
+                    ${getExe upstream.package} profile create ${name} --no-alias
+                fi
 
-                    install -d -o ${upstream.user} -g ${upstream.group} -m 2770 ${home}
-                    ${configMergeScript} ${profileConfig name profile} ${home}/config.yaml
-                    chown ${upstream.user}:${upstream.group} ${home}/config.yaml
-                    chmod ${configYamlMode} ${home}/config.yaml
+                install -d -o ${upstream.user} -g ${upstream.group} -m 2770 ${home}
+                ${configMergeScript} ${profileConfig name profile} ${home}/config.yaml
+                chown ${upstream.user}:${upstream.group} ${home}/config.yaml
+                chmod ${configYamlMode} ${home}/config.yaml
 
-                    _hermes_env="$(mktemp)"
-                    cat ${profileEnv name profile} > "$_hermes_env"
-                    for _hermes_env_file in ${escapeShellArgs profile.environmentFiles}; do
-                      if [[ -r "$_hermes_env_file" ]]; then
-                        cat "$_hermes_env_file" >> "$_hermes_env"
-                        printf '\n' >> "$_hermes_env"
-                      else
-                        echo "hermes profile ${name}: missing environment file $_hermes_env_file" >&2
-                      fi
-                    done
-                    install -o ${upstream.user} -g ${upstream.group} -m 0640 "$_hermes_env" ${home}/.env
-                    rm -f "$_hermes_env"
-                    ${lib.optionalString (profile.soul != null) /* bash */ ''
-                      install -o ${upstream.user} -g ${upstream.group} -m 0640 \
-                        ${profileSoul name profile} ${home}/SOUL.md
-                    ''}
-                  ''
-                ) profiles
-              )
-            );
+                _hermes_env="$(mktemp)"
+                cat ${profileEnv name profile} > "$_hermes_env"
+                for _hermes_env_file in ${escapeShellArgs profile.environmentFiles}; do
+                  if [[ -r "$_hermes_env_file" ]]; then
+                    cat "$_hermes_env_file" >> "$_hermes_env"
+                    printf '\n' >> "$_hermes_env"
+                  else
+                    echo "hermes profile ${name}: missing environment file $_hermes_env_file" >&2
+                  fi
+                done
+                install -o ${upstream.user} -g ${upstream.group} -m 0640 "$_hermes_env" ${home}/.env
+                rm -f "$_hermes_env"
+                ${lib.optionalString (profile.soul != null) /* bash */ ''
+                  install -o ${upstream.user} -g ${upstream.group} -m 0640 \
+                    ${profileSoul name profile} ${home}/SOUL.md
+                ''}
+              ''
+            ) profiles
+          )
+        );
 
         # Served profiles load their config once at gateway start, so the host
         # gateway restarts whenever a profile's declared state changes.
