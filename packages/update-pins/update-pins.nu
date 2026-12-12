@@ -166,7 +166,9 @@ def update-opencode [] {
 
 def update-t3code [] {
   let file = $"(repo-root)/packages/agents/t3code/package.nix"
-  let tag = (gh-json "repos/pingdotgg/t3code/releases/latest" | get tag_name)
+  # Follow the nightly channel: the newest published release, prereleases
+  # included. GitHub lists releases newest first.
+  let tag = (gh-json "repos/pingdotgg/t3code/releases?per_page=20" | where draft == false | first | get tag_name)
   let latest = ($tag | str replace --regex '^v' '')
   let current = (nix-field $file "version")
   if $latest == $current {

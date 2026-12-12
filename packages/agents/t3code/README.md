@@ -1,6 +1,7 @@
 # T3 Code
 
-This package tracks stable releases of [pingdotgg/t3code](https://github.com/pingdotgg/t3code).
+This package tracks the nightly channel of [pingdotgg/t3code](https://github.com/pingdotgg/t3code):
+the newest published release, prereleases included.
 It reuses the nixpkgs desktop/CLI packaging and resource monitor, with independent
 release and dependency pins so updates do not need a full nixpkgs update.
 
@@ -14,10 +15,10 @@ The package supplies the T3 Code desktop app, `t3code-desktop`, and the `t3`
 CLI/web server. Its wrappers set `NODE_EXTRA_CA_CERTS` to the host CA bundle so
 Finder-launched sessions can use private roots installed through `security.pki`.
 
-The nightly `update-agents` workflow checks for new stable releases and updates
-the source, pnpm dependency, and resource-monitor Cargo hashes. `build-agents`
-then builds and caches the package on Linux and Apple Silicon macOS. This follows
-stable releases; it does not opt into T3 Code's prerelease/nightly channel.
+The nightly `update-agents` workflow picks up the newest T3 Code release,
+nightlies included, and updates the source, pnpm dependency, and resource-monitor
+Cargo hashes. `build-agents` then builds and caches the package on Linux and
+Apple Silicon macOS.
 
 To update or build this package alone:
 
