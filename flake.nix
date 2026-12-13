@@ -107,7 +107,7 @@
     # Pinned to the latest stable release: Nix is a Tier 2 Hermes platform and
     # `main` may break it at any commit. update-pins bumps the tag daily.
     hermes-agent = {
-      url = "github:NousResearch/hermes-agent/v1.0.2";
+      url = "github:NousResearch/hermes-agent/v1.0.3";
     };
 
     i-have-adhd = {
