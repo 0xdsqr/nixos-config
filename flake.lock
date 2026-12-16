@@ -93,11 +93,11 @@
     "datadog-pup": {
       "flake": false,
       "locked": {
-        "lastModified": 1797301949,
-        "narHash": "sha256-tfl4VkdHgwzItlivWPBTCqRMvCVDHDRl0WEFINeUKx0=",
+        "lastModified": 1797361570,
+        "narHash": "sha256-wGgGOatvXRtmeF9tvfYPMbDo1QHhaNVa4Y3IESdjYa8=",
         "owner": "datadog-labs",
         "repo": "homebrew-pack",
-        "rev": "eec508eb9d2ea3b906c581e4297ff17b5df64d4d",
+        "rev": "a5f126aafb59ae11db64f8d95db8203b559cdbb1",
         "type": "github"
       },
       "original": {
@@ -402,11 +402,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797313029,
-        "narHash": "sha256-wAARtyGFwceSaBY6uJOpz+adAL6iyPPbShyjiwuHXbs=",
+        "lastModified": 1797407367,
+        "narHash": "sha256-aMQSuDqlzgGThKmJYnAemmDebV/vgw3Ee+RZ2G9QWMk=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "0a2d49b7b578ac0f238d98288c42d37ea1fa4f17",
+        "rev": "f6305c0513d5b92479f943712ce8abc8c2cdc115",
         "type": "github"
       },
       "original": {
@@ -418,11 +418,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797322167,
-        "narHash": "sha256-R8FUwqQRrb7uO8n0Q9ZY83gfFjHPK7QPBf1MoHTGYSA=",
+        "lastModified": 1797407155,
+        "narHash": "sha256-zSEqqkc8hCJMF8ywUZN90Kc9KBjKolVKYvt3ymzCOnk=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "e266951f2b72a2f81578064f481d74d1a632c046",
+        "rev": "ecf7e9edd12b39eb25fbde38c53cd0073f0331a9",
         "type": "github"
       },
       "original": {
@@ -632,11 +632,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797319450,
-        "narHash": "sha256-GhL8g+2nfjBg5qxJ1Vdvkf5lU0mwy6AmcsWRKdLxd5M=",
+        "lastModified": 1797407476,
+        "narHash": "sha256-2HUJaZ9mNk2Z+fmuUX79WjSXWauN5215aVZ47YMluWY=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "531bf40be29d43dca913de34e998b17b813aeed7",
+        "rev": "da958d7c811d2af1b659b294d56631f69b92a897",
         "type": "github"
       },
       "original": {
@@ -702,10 +702,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797312813,
-        "narHash": "sha256-CjqEu0gIv+z49nI+tZYFi3BCu+1GarNMlK4BmzIU6Sw=",
+        "lastModified": 1797359075,
+        "narHash": "sha256-BsNvJMhMAejYwfNE4GYP0F8o0m8+DPlJk7xn0k0+W5M=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3291.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3317.tar.gz"
       },
       "original": {
         "type": "tarball",
