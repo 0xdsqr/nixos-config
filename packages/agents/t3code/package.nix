@@ -13,9 +13,9 @@
   zstd,
 }:
 let
-  version = "0.1.17";
-  hash = "sha256-S9Rq49GulW3bryT66IfT1wvAtw5zswnT8JvfPwgxazM=";
-  pnpmDepsHash = "sha256-KDRjbS8RRTLX6LMIEZFUng6dDAgB7FAa6qxDx7nwD5U=";
+  version = "0.1.18-nightly.20261220.6504";
+  hash = "sha256-CbmOlcDp7ejhpY/GZJtpZskNSwLUs4lBKsqe2CzOf0I=";
+  pnpmDepsHash = "sha256-FiyOGgs0WmZEJdKJWUkwcaO23f41Bjotih9/kdT/GQc=";
   cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
   # T3 Code pins its pnpm in package.json (packageManager), and nightlies move
   # past nixpkgs' pnpm_12, which then rejects the lockfile. Build the pinned
