@@ -14,7 +14,7 @@
 
       cfg = config.dsqr.darwin.homebrew;
 
-      homebrewVersion = "6.0.15";
+      homebrewVersion = "7.0.22";
 
       homebrewPackage = pkgs.runCommand "brew-${homebrewVersion}-source" { version = homebrewVersion; } ''
         cp -R ${inputs.homebrew-brew} "$out"

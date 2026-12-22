@@ -43,7 +43,7 @@
     };
 
     homebrew-brew = {
-      url = "github:Homebrew/brew/6.0.15";
+      url = "github:Homebrew/brew/7.0.22";
 
       flake = false;
     };
