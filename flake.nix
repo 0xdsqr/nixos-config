@@ -125,6 +125,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    charon = {
+      url = "github:0xdsqr/charon";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
+
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
       # The prebuilt binary is patched against this nixpkgs' glibc, and the

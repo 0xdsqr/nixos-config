@@ -1,7 +1,7 @@
 # Baseline for every Mac server, the macOS counterpart of
-# profiles/server/nixos.nix: always on, a bare home environment, and two
-# ways in over the tailnet, Rex and Screen Sharing. Hosts import this and add
-# only what they need on top.
+# profiles/server/nixos.nix: always on, a bare home environment, and three
+# ways in over the tailnet, Rex, Charon and Screen Sharing. Hosts import this
+# and add only what they need on top.
 {
   config,
   hostName,
@@ -30,6 +30,8 @@ let
   rexServeSocket = "${userHome}/.local/state/rex/tailnet-serve.sock";
 in
 {
+  imports = [ inputs.charon.darwinModules.default ];
+
   dsqr.darwin = {
     bat.enable = false;
     determinate.enable = true;
@@ -154,6 +156,14 @@ in
       StandardErrorPath = "/var/log/rex-tailscale-serve.log";
       StandardOutPath = "/var/log/rex-tailscale-serve.log";
     };
+  };
+
+  # Charon answers on the tailnet address and asks Tailscale who each caller
+  # is, admitting only this machine's owner. It runs in the desktop session, so
+  # it starts once the user has logged in there.
+  programs.charon = {
+    enable = true;
+    host.enable = true;
   };
 
   # Screen Sharing, the GUI way in: from another Mac, open

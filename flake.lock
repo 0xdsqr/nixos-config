@@ -54,6 +54,30 @@
         "type": "github"
       }
     },
+    "charon": {
+      "inputs": {
+        "gesso": "gesso",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797959903,
+        "narHash": "sha256-MOy9OVBgh3t5UQgu7XeynFf1YvZ54AMp/D1KKjIKPLM=",
+        "owner": "0xdsqr",
+        "repo": "charon",
+        "rev": "121a72aea8b662169cc358a58e9c3330c3710afd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xdsqr",
+        "repo": "charon",
+        "type": "github"
+      }
+    },
     "darwin": {
       "inputs": {
         "nixpkgs": [
@@ -272,6 +296,31 @@
       "original": {
         "owner": "hercules-ci",
         "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "gesso": {
+      "inputs": {
+        "nixpkgs": [
+          "charon",
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "charon",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797870101,
+        "narHash": "sha256-0B8XTbUq4W9oapYcqmTs2mlFSGYCXIUl+sty2zg2tjI=",
+        "owner": "0xdsqr",
+        "repo": "gesso",
+        "rev": "b995e01be65d003e03d72e942cd59f7e70216603",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xdsqr",
+        "repo": "gesso",
         "type": "github"
       }
     },
@@ -715,6 +764,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "charon": "charon",
         "darwin": "darwin",
         "datadog-lapdog": "datadog-lapdog",
         "datadog-pup": "datadog-pup",
