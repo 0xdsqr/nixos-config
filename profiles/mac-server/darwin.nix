@@ -72,14 +72,26 @@ in
       difftastic.enable = false;
       hushlogin.enable = false;
       neovim.enable = false;
-      nu.enable = false;
       ollama.enable = false;
       opencode.enable = false;
       ssh.enable = false;
-      starship.enable = false;
       tailscale.enable = false;
       versionControl.enable = false;
       xdg.enable = false;
+
+      # The same shell and prompt as the other Macs, but with the vim that
+      # macOS has, as Neovim is not here.
+      nu = {
+        extraAliases = {
+          v = "^vim";
+          vim = "^vim";
+        };
+        extraConfig = /* nu */ ''
+          $env.EDITOR = "vim"
+          $env.VISUAL = "vim"
+          $env.config.buffer_editor = "vim"
+        '';
+      };
 
       packages = {
         containers.enable = false;
@@ -164,6 +176,10 @@ in
     enable = true;
     host.enable = true;
   };
+
+  # Terminals say with COLORTERM that they show every colour. macOS only lets
+  # the language settings through.
+  services.openssh.extraConfig = "AcceptEnv COLORTERM";
 
   # Screen Sharing, the GUI way in: from another Mac, open
   # vnc://<host>.<tailnet>. Admin accounts can sign in.
