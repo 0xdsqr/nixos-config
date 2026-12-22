@@ -65,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797961380,
-        "narHash": "sha256-+5Xe0oGe+GTcEDfCYFH7fQ96I1hYfWymZXhSAFta/kM=",
+        "lastModified": 1797962103,
+        "narHash": "sha256-GtSd5pxu36BcQkeoaG1ny38O74hy9KvwLRXVK9qtERg=",
         "owner": "0xdsqr",
         "repo": "charon",
-        "rev": "aff714e4cbab4b63cbc24d018ee47c66c64a32c6",
+        "rev": "e6f95278d67b223d5be1b03e467ae054bcbf3137",
         "type": "github"
       },
       "original": {

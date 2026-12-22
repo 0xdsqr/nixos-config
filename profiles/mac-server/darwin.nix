@@ -159,8 +159,7 @@ in
   };
 
   # Charon answers on the tailnet address and asks Tailscale who each caller
-  # is, admitting only this machine's owner. It runs in the desktop session, so
-  # it starts once the user has logged in there.
+  # is, admitting only this machine's owner. Like Rex, it runs from boot.
   programs.charon = {
     enable = true;
     host.enable = true;
