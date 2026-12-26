@@ -469,11 +469,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1798179870,
-        "narHash": "sha256-6bONjbNzVZMkYrYSIUer1hysTxSj04fzhIdUUg9txYk=",
+        "lastModified": 1798262269,
+        "narHash": "sha256-DHYiaC0jzvgepLDApMOinVOfh2Vlq+GlFMRBOIvlf4M=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "183c75411c9d3bd7253ffed5c869a35e5b4d0c4f",
+        "rev": "3ec6643b352f69889721925045d028515a5515e7",
         "type": "github"
       },
       "original": {
@@ -485,11 +485,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1798161187,
-        "narHash": "sha256-KLAyxdQ//SaPLFwUfLaiSu/9gPPnkNnXbkx1s2Mo9FU=",
+        "lastModified": 1798261596,
+        "narHash": "sha256-CmkySfukKfytGkpPe6A58YZpi1EwMCnNf/BzvchZya8=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "86573f75e6564a2829df50bf49185330447a81dc",
+        "rev": "cd48aced257a14dcfba6edeace0dad33bd9c8773",
         "type": "github"
       },
       "original": {
@@ -699,11 +699,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798172531,
-        "narHash": "sha256-YJoS5IYQaa28FrM0iFOXknV3TUtjrmkUkMAiOI7Zlzc=",
+        "lastModified": 1798272348,
+        "narHash": "sha256-/8oeFsBQjnSjcfHVYbmqcayh6YSR81SMx5oIrCmVD7Y=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "16cf4bee32b7d609fbd7e6116464d10e2fff60dc",
+        "rev": "4122c48a285314be6d165a70ae241360119dc214",
         "type": "github"
       },
       "original": {
@@ -769,10 +769,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1798177060,
-        "narHash": "sha256-OH1RUWZTLD6C+wcN6mmbj/lRIJuFbH7TpAyZzvSw+64=",
+        "lastModified": 1798264450,
+        "narHash": "sha256-O0siSt1nnQgUnIa2/jnMSwPJMM4a1PsCpTMqIA9u3MA=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3811.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3905.tar.gz"
       },
       "original": {
         "type": "tarball",
