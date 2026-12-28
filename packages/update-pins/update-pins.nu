@@ -107,8 +107,8 @@ def update-codex [] {
     x86_64-linux: "x86_64-unknown-linux-musl"
     aarch64-linux: "aarch64-unknown-linux-musl"
   }
-  # Newest stable release whose prebuilt binaries are already uploaded for every target.
-  let assets = ($targets | values | each {|t| $"codex-($t).tar.gz"})
+  # Newest stable release whose prebuilt packages are already uploaded for every target.
+  let assets = ($targets | values | each {|t| $"codex-package-($t).tar.gz"})
   let latest = (
     gh-json "repos/openai/codex/releases?per_page=30"
     | where {|r| (not $r.prerelease) and ($r.tag_name =~ '^rust-v[0-9]+\.[0-9]+\.[0-9]+$')}
@@ -126,7 +126,7 @@ def update-codex [] {
   print $"codex ($current) -> ($latest)"
   replace-field $file "version" $latest
   $targets | transpose system target | each {|row|
-    let url = $"https://github.com/openai/codex/releases/download/rust-v($latest)/codex-($row.target).tar.gz"
+    let url = $"https://github.com/openai/codex/releases/download/rust-v($latest)/codex-package-($row.target).tar.gz"
     replace-field $file $row.system (^nix store prefetch-file --json $url | from json | get hash)
   } | ignore
 }
