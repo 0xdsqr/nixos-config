@@ -45,8 +45,10 @@
           batPager
         ];
 
-        home.sessionVariables.MANPAGER = getExe batPager;
-        home.sessionVariables.PAGER = getExe batPager;
+        # Resolved through PATH: a store path would keep shells opened before a
+        # rebuild on the old bat, which cannot read the refreshed cache.
+        home.sessionVariables.MANPAGER = "bat-pager";
+        home.sessionVariables.PAGER = "bat-pager";
 
         programs.nushell.shellAliases.cat = "bat";
         programs.nushell.shellAliases.less = "bat --plain";
