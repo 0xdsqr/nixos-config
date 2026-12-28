@@ -13,8 +13,8 @@
   zstd,
 }:
 let
-  version = "0.1.19-nightly.20261227.6859";
-  hash = "sha256-XRIkejepIYMUZAFPXzYUnez7ARl2+Csa+M0gMHaZ/co=";
+  version = "0.1.19-nightly.20261228.6911";
+  hash = "sha256-52Tsi6RJ2oeEiEz8NMOhlELvuHoV7mEtf+4JZIZVVw8=";
   pnpmDepsHash = "sha256-ZAPv231u9gbO13tYFI0Xi12fOOEetAYEB+fV5W5DFC0=";
   cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
   # T3 Code pins its pnpm in package.json (packageManager), and nightlies move
