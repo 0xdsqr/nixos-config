@@ -52,6 +52,7 @@
           "discord_admin"
           "mcp-xapi"
           "mcp-xdocs"
+          "mcp-zillow"
         ];
       };
       inherit (hermesShared) skills;

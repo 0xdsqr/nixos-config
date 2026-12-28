@@ -26,7 +26,6 @@ let
     "codex"
     "computer-use"
     "github"
-    "google-workspace"
     "grounded-citations"
     "hermes-agent"
     "humanizer"
@@ -56,6 +55,7 @@ let
     "creative/sketch"
     "media/gif-search"
     "media/songsee"
+    "productivity/google-workspace"
     "research/blogwatcher"
     "research/llm-wiki"
     "research/research-paper-writing"
@@ -103,7 +103,7 @@ let
     tool_progress = "off";
   };
   model = {
-    default = "gpt-5.6-sol";
+    default = "gpt-6.3-astra";
     provider = "openai-codex";
   };
   cognition = {
@@ -129,6 +129,9 @@ let
     };
   };
   providers = {
+    # The browser tool resolves Chromium from its own downloads unless this is
+    # set; those generic Linux builds cannot run on NixOS.
+    browser.executable_path = lib.getExe pkgs.chromium;
     context.engine = "compressor";
     image_gen = {
       provider = "fal";
@@ -207,6 +210,31 @@ let
         resources = false;
       };
     };
+    # Zillow's own server: public, unauthenticated, and read-only.
+    zillow = {
+      url = "https://mcp.zillow.com/api/v2";
+      enabled = true;
+      connect_timeout = 30;
+      timeout = 60;
+      supports_parallel_tool_calls = true;
+      sampling.enabled = false;
+      elicitation.enabled = false;
+      tools = {
+        include = [
+          "calculateHomeAffordability"
+          "get_rent_zestimate"
+          "get_zestimate"
+          "get_zestimate_history"
+          "get_zestimate_info"
+          "interestRateMortgagePaymentSimulator"
+          "zillow_city_neighborhood_real_estate_information"
+          "zillow_property_details_by_address_or_name"
+          "zillow_property_search"
+        ];
+        prompts = false;
+        resources = false;
+      };
+    };
   };
   # One multiplexed gateway now carries both profiles (previously 2 x 2G).
   resources = {
@@ -229,10 +257,6 @@ in
     pkgs.ripgrep
     pkgs.xurl
   ];
-
-  # The browser tool resolves Chromium from its own downloads unless this
-  # override is set; one gateway process serves every profile.
-  systemd.services.hermes-agent.environment.AGENT_BROWSER_EXECUTABLE_PATH = lib.getExe pkgs.chromium;
 
   age.secrets.hermes-providers-environment = {
     file = ../hermes-providers.env.age;

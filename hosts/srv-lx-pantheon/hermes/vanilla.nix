@@ -19,6 +19,7 @@
     ];
     settings = lib.recursiveUpdate (lib.recursiveUpdate hermesShared.providers hermesShared.cognition) {
       inherit (hermesShared) display model;
+      mcp_servers = { inherit (hermesShared.mcpServers) zillow; };
       agent.reasoning_effort = "medium";
       discord.server_actions = [
         "search_members"
@@ -34,7 +35,10 @@
         standalone = false;
       };
       platform_toolsets = {
-        discord = hermesShared.commonToolsets ++ [ "discord" ];
+        discord = hermesShared.commonToolsets ++ [
+          "discord"
+          "mcp-zillow"
+        ];
       };
       inherit (hermesShared) skills;
       terminal.cwd = "/var/lib/hermes/.hermes/profiles/vanilla/workspace";
