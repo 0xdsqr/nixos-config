@@ -1,6 +1,11 @@
 {
   flake.nixosModules.frigate =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       inherit (builtins) hashFile;
       inherit (lib.attrsets)
@@ -40,6 +45,18 @@
     {
       options.dsqr.nixos.frigate = {
         enable = mkEnableOption "Enable Frigate";
+
+        user = mkOption {
+          type = str;
+          default = config.dsqr.nixos.user.name;
+          defaultText = lib.literalExpression "config.dsqr.nixos.user.name";
+          description = "Admin login.";
+        };
+
+        passwordAgeFile = mkOption {
+          type = path;
+          description = "Encrypted age file that stores the admin password, at least 12 characters.";
+        };
 
         cameras = mkOption {
           type = attrsOf (submodule {
@@ -87,7 +104,10 @@
           }
         ];
 
-        age.secrets = mapAttrs' (name: camera: nameValuePair "camera-${name}" { file = camera.passwordAgeFile; }) cfg.cameras;
+        age.secrets = {
+          frigatePassword.file = cfg.passwordAgeFile;
+        }
+        // mapAttrs' (name: camera: nameValuePair "camera-${name}" { file = camera.passwordAgeFile; }) cfg.cameras;
 
         # Each camera is read once, by go2rtc. Everything else uses its copy.
         services.go2rtc = {
@@ -149,6 +169,25 @@
             after = [ "mosquitto.service" ];
             restartTriggers = [ (hashFile "sha256" config.age.secrets."mqtt-frigate".file) ];
             serviceConfig.LoadCredential = [ "FRIGATE_MQTT_PASSWORD:${mqttPasswordFile}" ];
+          };
+
+          frigate-setup = {
+            description = "Set up the Frigate login";
+            wantedBy = [ "multi-user.target" ];
+            requires = [ "frigate.service" ];
+            after = [
+              "frigate.service"
+              "nginx.service"
+            ];
+            restartTriggers = [ (hashFile "sha256" cfg.passwordAgeFile) ];
+            serviceConfig = {
+              Type = "oneshot";
+              RemainAfterExit = true;
+              DynamicUser = true;
+              LoadCredential = [ "password:${config.age.secrets.frigatePassword.path}" ];
+              ExecStart = "${lib.getExe pkgs.python3} -I ${./frigate/setup.py} ${cfg.user}";
+              TimeoutStartSec = "10min";
+            };
           };
 
           go2rtc = {

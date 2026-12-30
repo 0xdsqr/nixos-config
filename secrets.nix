@@ -50,6 +50,10 @@ mkSecretsForHost "srv-lx-apollo" [ "hosts/srv-lx-apollo/tailscale.auth-key.age" 
   "hosts/srv-lx-gateway/tailscale.auth-key.age"
 ]
 // mkSecretsForHost "srv-lx-hestia" [
+  "hosts/srv-lx-hestia/frigate.password.age"
+  "hosts/srv-lx-hestia/home-assistant.password.age"
+  "hosts/srv-lx-hestia/home-assistant.secrets.age"
+  "hosts/srv-lx-hestia/listener-pki.secret-id.age"
   "hosts/srv-lx-hestia/mqtt-frigate.password.age"
   "hosts/srv-lx-hestia/mqtt-home-assistant.password.age"
   "hosts/srv-lx-hestia/tailscale.auth-key.age"
