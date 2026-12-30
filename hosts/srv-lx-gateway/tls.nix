@@ -18,7 +18,9 @@ in
     issuePath = "pki_int/issue/gateway-caddy-home-arpa";
     commonName = "argocd.indigo.home.arpa";
     altNames = [
+      "frigate.home.arpa"
       "grafana.home.arpa"
+      "ha.home.arpa"
       "prometheus.home.arpa"
       "rustfs.home.arpa"
       "temporal.home.arpa"

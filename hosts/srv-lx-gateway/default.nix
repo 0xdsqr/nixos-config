@@ -74,7 +74,17 @@ in
                 # Retry safe reads across a MetalLB VIP handoff; never replay writes.
                 retryReadRequests = true;
               };
+              "frigate.home.arpa" = {
+                upstream = "https://10.10.30.113";
+                hostHeader = "frigate.home.arpa";
+                tlsServerName = "hestia.service.home.arpa";
+              };
               "grafana.home.arpa".upstream = "http://10.10.30.102:8000";
+              "ha.home.arpa" = {
+                upstream = "https://10.10.30.113";
+                hostHeader = "ha.home.arpa";
+                tlsServerName = "hestia.service.home.arpa";
+              };
               "prometheus.home.arpa".upstream = "http://10.10.30.102:9090";
               "rustfs.home.arpa" = {
                 upstream = "https://10.10.30.107:9001";
