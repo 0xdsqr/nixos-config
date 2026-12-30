@@ -31,6 +31,7 @@ in
           ++ [
             ../../profiles/dsqr/common.nix
             ../../profiles/dsqr/nixos.nix
+            ../../profiles/home-automation/nixos.nix
             ../../profiles/observability/nixos.nix
             ../../profiles/server/nixos.nix
           ]
