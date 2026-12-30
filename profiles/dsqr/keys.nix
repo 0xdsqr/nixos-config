@@ -4,9 +4,11 @@ let
   };
 
   hosts = {
+    srv-lx-apollo = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGzJniwceLc6o3cR9AdXcRjUZDS1nRZQ9uGgsAG0pIhr root@srv-lx-apollo";
     srv-lx-backup = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGX2SWU0YDLdqVNZLHvEsam2sI8nQJwP49LA5FBTO2Sd root@srv-lx-backup";
     srv-lx-beacon = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEg0Wa1hKeMF7yipTmlxdC+ZIiY9sEvlG5wgqX76/64k root@srv-lx-beacon";
     srv-lx-gateway = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEu2uKz+OGZmCnECDZ3OMItW3rTInjNEFxgB4p5oDqxn root@srv-lx-gateway";
+    srv-lx-hestia = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINUXjkMMuXe/WmIzDoRFZqdG4dS6qOpfhOMj9VUW56+I root@srv-lx-hestia";
     srv-lx-k8s-indigo-control-01 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKwGjJi5Ydu3CrTNQ7+KIatmfgDf/jT2exH9Y6F0PQJK root@srv-lx-k8s-indigo-control-01";
     srv-lx-k8s-indigo-control-02 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMazXWFJO25M1h3XSK27CJCW+y0dqaGwy3jOq+p/z//f root@srv-lx-k8s-indigo-control-02";
     srv-lx-k8s-indigo-control-03 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINt0GwaHjzmWSvuZdIK1DzNKeGaoZm22t96E42FluK5b root@srv-lx-k8s-indigo-control-03";

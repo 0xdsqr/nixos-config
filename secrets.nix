@@ -33,7 +33,8 @@ let
     );
 
 in
-mkSecretsForHost "srv-lx-beacon" [
+mkSecretsForHost "srv-lx-apollo" [ "hosts/srv-lx-apollo/tailscale.auth-key.age" ]
+// mkSecretsForHost "srv-lx-beacon" [
   "hosts/srv-lx-beacon/restic-repository.password.age"
   "hosts/srv-lx-beacon/host.password.age"
   "hosts/srv-lx-beacon/grafana.secret-key.age"
@@ -48,6 +49,7 @@ mkSecretsForHost "srv-lx-beacon" [
   "hosts/srv-lx-gateway/host.password.age"
   "hosts/srv-lx-gateway/tailscale.auth-key.age"
 ]
+// mkSecretsForHost "srv-lx-hestia" [ "hosts/srv-lx-hestia/tailscale.auth-key.age" ]
 // mkSecretsForHost "srv-lx-k8s-indigo-control-01" [
   "hosts/srv-lx-k8s-indigo-control-01/tailscale.auth-key.age"
   "hosts/srv-lx-k8s-indigo-control-01/telemetry-pki.secret-id.age"
