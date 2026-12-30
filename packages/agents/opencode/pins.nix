@@ -1,6 +1,6 @@
 {
   aarch64-darwin = {
-    version = "2.6.7+c4660c3";
-    hash = "sha256-TTCOuptIbTZGUMVttpnZPzp4RIXwhHHtOjaY/sBuPKA=";
+    version = "2.7.0+dc44f92";
+    hash = "sha256-SnfPjJ858AAJQcvJo9n0dU6nr6DLp7AXDmzFyjd7nA8=";
   };
 }
