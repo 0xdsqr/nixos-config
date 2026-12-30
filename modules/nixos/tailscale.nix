@@ -7,10 +7,10 @@
       ...
     }:
     let
-      inherit (lib.attrsets) mapAttrs' nameValuePair;
+      inherit (lib.attrsets) attrNames mapAttrs' nameValuePair;
       inherit (lib.modules) mkDefault mkIf;
       inherit (lib.options) mkEnableOption mkOption;
-      inherit (lib.lists) singleton;
+      inherit (lib.lists) filter singleton;
       inherit (lib.types)
         attrsOf
         enum
@@ -100,10 +100,14 @@
             description = "Tailscale Serve for ${name}";
             wantedBy = [ "multi-user.target" ];
             requires = [ "tailscaled.service" ];
+            # Tailscale refuses a change while another one is being made, so
+            # these run one at a time, after Rex's.
             after = [
               "tailscaled.service"
               "tailscaled-autoconnect.service"
-            ];
+              "rex-tailscale-serve.service"
+            ]
+            ++ map (other: "tailscale-serve-${other}.service") (filter (other: other < name) (attrNames cfg.serve));
             serviceConfig = {
               Type = "oneshot";
               RemainAfterExit = true;
