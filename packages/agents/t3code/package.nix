@@ -40,6 +40,7 @@ let
       srcHash = pnpmSrcHash;
       cargoHash = pnpmCargoHash;
       # nixpkgs' patches target its own pnpm release.
+      patches = [ ];
       cargoPatches = [ ];
     }).overrideAttrs
       (prev: {
