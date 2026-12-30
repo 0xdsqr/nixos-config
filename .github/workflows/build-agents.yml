@@ -64,4 +64,8 @@ jobs:
           done
           # Rex comes straight from its flake input (laptop + srv-lx-khaos).
           targets+=("rex#packages.${{ matrix.system }}.rex")
+          # So does Tyto, which only runs on Apple Silicon (laptop).
+          if [[ "${{ matrix.system }}" == "aarch64-darwin" ]]; then
+            targets+=("tyto#packages.${{ matrix.system }}.tyto")
+          fi
           nix build --accept-flake-config --inputs-from . --print-out-paths --keep-going --log-lines 500 "${targets[@]}"

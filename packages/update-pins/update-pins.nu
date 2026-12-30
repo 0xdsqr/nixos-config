@@ -1,5 +1,5 @@
 # Bump the pinned versions/hashes of agent packages and tracked flake inputs.
-#   update-pins [claude-code|codex|opencode|pi|t3code|hermes|skills|inputs|all]
+#   update-pins [claude-code|codex|opencode|pi|t3code|hermes|tyto|skills|inputs|all]
 
 const FAKE = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 
@@ -229,6 +229,21 @@ def update-hermes [] {
   ^nix flake update --flake (repo-root) hermes-agent
 }
 
+# Tyto tracks its latest release tag, so work on its `main` never lands here.
+def update-tyto [] {
+  let file = $"(repo-root)/flake.nix"
+  let tag = (gh-json "repos/0xdsqr/tyto/releases/latest" | get tag_name)
+  let source = (open --raw $file)
+  let current = ($source | parse --regex 'github:0xdsqr/tyto/(?<tag>[^"]*)"' | get tag.0)
+  if $current == $tag {
+    print $"tyto up to date \(($current)\)"
+    return
+  }
+  print $"tyto ($current) -> ($tag)"
+  $source | str replace $"github:0xdsqr/tyto/($current)\"" $"github:0xdsqr/tyto/($tag)\"" | save --force --raw $file
+  ^nix flake update --flake (repo-root) tyto
+}
+
 def update-inputs [] {
   print $"updating tracked flake inputs: ($TRACKED_INPUTS | str join ', ')"
   ^nix flake update --flake (repo-root) ...$TRACKED_INPUTS
@@ -246,6 +261,7 @@ def update-all [] {
     { name: "pi", run: {|| update-pi } }
     { name: "t3code", run: {|| update-t3code } }
     { name: "hermes", run: {|| update-hermes } }
+    { name: "tyto", run: {|| update-tyto } }
     { name: "inputs", run: {|| update-inputs } }
   ]
   let failed = ($updaters | each {|updater|
@@ -277,10 +293,11 @@ def main [pkg: string = "all"] {
     "t3code" => { update-t3code }
     "skills" => { update-skills }
     "hermes" => { update-hermes }
+    "tyto" => { update-tyto }
     "inputs" => { update-inputs }
     "all" => { update-all }
     _ => {
-      print "usage: update-pins [claude-code|codex|opencode|pi|t3code|hermes|skills|inputs|all]"
+      print "usage: update-pins [claude-code|codex|opencode|pi|t3code|hermes|tyto|skills|inputs|all]"
       exit 1
     }
   }

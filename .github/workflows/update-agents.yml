@@ -93,7 +93,7 @@ jobs:
                   | map(.key)
                   | join(", ")'
             )"
-            # flake.nix changes only when the Hermes release tag moves.
+            # flake.nix changes only when the Hermes or Tyto release tag moves.
             git add flake.nix flake.lock
             git commit -m "chore(flake): update ${changed:-tracked inputs}"
           fi

@@ -141,6 +141,7 @@ in
               ];
             };
             t3code.enable = true;
+            tyto.enable = true;
 
             agentSkills = {
               git-workflow.targets = [ "claude" ];

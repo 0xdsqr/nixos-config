@@ -139,6 +139,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Pinned to the latest release, so the Tyto in daily use only moves when one
+    # is made. `nix run .#dev` in its checkout is the one to try changes with.
+    # update-pins bumps the tag daily.
+    tyto = {
+      url = "github:0xdsqr/tyto/v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+    };
+
     ublock = {
       url = "github:gorhill/uBlock";
       flake = false;

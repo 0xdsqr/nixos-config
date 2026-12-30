@@ -805,6 +805,7 @@
         "rex": "rex",
         "rustfs": "rustfs",
         "treefmt-nix": "treefmt-nix",
+        "tyto": "tyto",
         "ublock": "ublock"
       }
     },
@@ -845,6 +846,30 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "tyto": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798661115,
+        "narHash": "sha256-oVxBVoAHcTXdSoZzQyDVCH3SPVkPp3m+AfQtA0J9BPk=",
+        "owner": "0xdsqr",
+        "repo": "tyto",
+        "rev": "a46d3a01e1c16d9c9cc7cd6626ebf8033bd0352f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xdsqr",
+        "ref": "v0.1.0",
+        "repo": "tyto",
         "type": "github"
       }
     },
